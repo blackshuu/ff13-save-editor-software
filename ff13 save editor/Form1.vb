@@ -35,10 +35,19 @@ Public Class Form1
         Next
         Return text.ToString
     End Function
-    Function InventoryLoading()
+    Sub InventoryLoading()
         ' Length of Weapon/Accessory Strings are 28 bytes total. Contains prefix - Wea or Acc.
         ' Example of entry: wep_lig_001 or acc_000_001 followed by levels, exp, exp multiplier*
         '* Not figured out order/Structure as of yet, however from testing this is in there. 
+
+        WepBox.Items.Clear()
+        AccBox.Items.Clear()
+        WepName.Items.Clear()
+        AccName.Items.Clear()
+        WepInformation.Items.Clear()
+        AccInformation.Items.Clear()
+        wepPointers.Items.Clear()
+        accPointers.Items.Clear()
 
         Dim weaponDictionary As New Dictionary(Of String, String) From {
             {"wea_fan_001", "Bladed Lance"},
@@ -260,7 +269,7 @@ Public Class Form1
             {"acc_020_000", "Cherub's Crown"},
             {"acc_020_001", "Seraph's Crown"},
             {"acc_023_000", "Ribbon"},
-            {"acc_023_001", "Supper Ribbon"},
+            {"acc_023_001", "Super Ribbon"},
             {"acc_025_000", "Guardian Amulet"},
             {"acc_025_001", "Shield Talisman"},
             {"acc_026_000", "Auric Amulet"},
@@ -389,7 +398,7 @@ Public Class Form1
 
         fs.Close() : fs.Dispose()
 
-    End Function
+    End Sub
 
     Function NumberGrabber(Address As Long, arraySize As Int16)
         Dim filename As String = OpenFileDialog1.FileName ' Sets filename as string
@@ -2233,7 +2242,7 @@ Public Class Form1
             {"Cherub's Crown", "acc_020_000"},
             {"Seraph's Crown", "acc_020_001"},
             {"Ribbon", "acc_023_000"},
-            {"Supper Ribbon", "acc_023_001"},
+            {"Super Ribbon", "acc_023_001"},
             {"Guardian Amulet", "acc_025_000"},
             {"Shield Talisman", "acc_025_001"},
             {"Auric Amulet", "acc_026_000"},
@@ -2279,7 +2288,7 @@ Public Class Form1
             {"Wind Charm", "acc_051_000"},
             {"Earth Charm", "acc_052_000"},
             {"Doctor's Code", "acc_053_000"},
-            {"Goddess's Favour", "acc_054_000"}
+            {"Goddess's Favor", "acc_054_000"}
         }
 
 
@@ -2301,6 +2310,9 @@ Public Class Form1
         Dim inventoryOffset As Long = 284176 ' Sets offset for the overall item inventory
         Dim weaponInventoryOffset As Long = 227668 ' Sets offset where it points to weapon locations in the inventory
         Dim accessoryInventoryOffset As Long = 232472 ' Sets offset where it points to weapon locations in the inventory
+
+        wepPointers.Items.Clear()
+        accPointers.Items.Clear()
 
         Dim filename As String = OpenFileDialog1.FileName ' Sets filename as string
 
@@ -2465,6 +2477,8 @@ Public Class Form1
             itemNumber += 1
         End While
 
+        fs.Close()
+        fs.Dispose()
 
     End Sub
 End Class
