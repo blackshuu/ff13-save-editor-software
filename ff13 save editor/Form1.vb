@@ -2361,42 +2361,15 @@ Public Class Form1
 
             fs.Seek(weaponInventoryOffset, SeekOrigin.Begin)
 
-            Dim pointerMiddle As String = Hex(itemNumber)
+            Dim pointerString As String = StringToHex("0000000_0000" & itemNumber.ToString("D3")) & "0000000001"
+            wepPointers.Items.Add(pointerString)
 
-            pointerMiddle = StringToHex(pointerMiddle)
-
-
-            While pointerMiddle.Length < 4
-                pointerMiddle = "0" & pointerMiddle
-            End While
-
-            While pointerMiddle.Length < 6
-                pointerMiddle = "30" & pointerMiddle
-            End While
-
-            wepPointers.Items.Add("303030303030305F30303030" & pointerMiddle & "0000000001")
-
-
-
-            Dim pointerString = wepPointers.Items.Item(weaponCounter)
-
-            If pointerString.Length Mod 2 <> 0 Then pointerString = pointerString.Insert(0, "0")
-
-            Dim Length2 As Integer = pointerString.Length
-            Dim upperBound2 As Integer = Length2 \ 2
-            If Length2 Mod 2 = 0 Then
-                upperBound2 -= 1
-            Else
-                pointerString = "0" & pointerString
-
-            End If
-
-            ReDim Bytes(upperBound2)
-            For i As Integer = 0 To upperBound2
-                Bytes(i) = Convert.ToByte(pointerString.Substring(i * 2, 2), 16)
+            Dim pointerBytes(19) As Byte
+            For i As Integer = 0 To pointerBytes.Length - 1
+                pointerBytes(i) = Convert.ToByte(pointerString.Substring(i * 2, 2), 16)
             Next
 
-            fs.Write(Bytes, 0, Bytes.Length)
+            fs.Write(pointerBytes, 0, pointerBytes.Length)
 
             weaponInventoryOffset += 20
             weaponCounter += 1
